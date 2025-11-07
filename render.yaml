@@ -1,0 +1,25 @@
+services:
+  # Web service
+  - type: web
+    name: enterprise-goal-tracker
+    runtime: node
+    plan: starter
+    buildCommand: npm install && npx prisma generate && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: goaltracker-db
+          property: connectionString
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: PRISMA_ENGINES_CHECKSUM_IGNORE_MISSING
+        value: "1"
+
+databases:
+  - name: goaltracker-db
+    plan: starter
+    databaseName: goaltracker
+    user: goaltracker
